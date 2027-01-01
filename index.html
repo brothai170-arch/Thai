@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12"><title>SERAPH AI TRADING</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b12;--panel:#111522;--line:#252b3b;--muted:#929bb0;--text:#f4f6fb;--red:#ff435c;--green:#23d6a0;--gold:#e7b85c}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#29203b 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1080px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+    .pill{border:1px solid #344054;border-radius:30px;padding:7px 11px;color:#c8d0df;font-size:11px;letter-spacing:1px}
+    .hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:20px 0}.hero h1{font-size:clamp(27px,5vw,42px);margin:0;letter-spacing:-1.5px}.hero p{color:var(--muted);margin:8px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#151a29,#101421);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+    .price{grid-column:span 4}.signal{grid-column:span 4}.controls{grid-column:span 4}.wide{grid-column:span 8}.side{grid-column:span 4}
+    .label{color:var(--muted);font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.big{font-size:30px;font-weight:800;margin:9px 0 3px;font-variant-numeric:tabular-nums}.change{font-size:12px;color:var(--muted)}
+    .signalword{font-size:27px;font-weight:900;margin:10px 0}.buy{color:var(--green)}.sell{color:var(--red)}.neutral{color:var(--gold)}
+    button,select,input{font:inherit}button{border:0;border-radius:11px;padding:12px 15px;background:var(--gold);color:#17120a;font-weight:800;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+    select,input{width:100%;background:#0c101b;color:var(--text);border:1px solid #30384b;border-radius:10px;padding:11px;margin:7px 0 12px}
+    .full{width:100%}.hint{font-size:11px;color:var(--muted);line-height:1.5}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+    .metric{background:#0c101b;border:1px solid #252b3b;border-radius:11px;padding:11px}.metric b{display:block;margin-top:6px;font-size:17px}
+    .analysis{line-height:1.65;color:#d7dceb;white-space:pre-wrap}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+    .level{padding:12px;background:#0c101b;border-radius:10px;border:1px solid #252b3b}.level b{display:block;margin-top:5px;font-size:15px}
+    .status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.footer{color:#778197;font-size:11px;margin-top:18px;line-height:1.6}
+    @media(max-width:760px){.price,.signal,.controls,.wide,.side{grid-column:span 12}.metrics{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body><main class="wrap">
+  <header class="top"><div><div class="brand">SERAPH <span>AI</span> TRADING</div><div class="sub">INTELLIGENT MARKET ANALYSIS TERMINAL</div></div><div class="pill">AI ENGINE · GROQ</div></header>
+  <section class="hero"><div><h1>Market intelligence.<br><span style="color:var(--gold)">Clear decisions.</span></h1><p>AI-assisted technical analysis for XAUUSD.</p></div><div class="pill">TIMEFRAME · <span id="tfText">1H</span></div></section>
+  <section class="grid">
+    <article class="card price"><div class="label">Gold reference price</div><div class="big" id="price">—</div><div class="change" id="priceNote">Live quote loads when you analyze</div></article>
+    <article class="card signal"><div class="label">AI market bias</div><div class="signalword neutral" id="bias">WAIT</div><div class="change" id="confidence">Confidence: —</div></article>
+    <article class="card controls"><div class="label">Analysis settings</div><label class="hint" for="timeframe">Timeframe</label><select id="timeframe"><option value="60m">1 Hour</option><option value="15m">15 Minutes</option><option value="1d">1 Day</option></select><label class="hint" for="risk">Risk profile</label><select id="risk"><option>Conservative</option><option selected>Balanced</option><option>Aggressive</option></select><button class="full" id="run">RUN AI ANALYSIS</button><div class="status" id="status" aria-live="polite"></div></article>
+    <article class="card wide"><div class="label">Technical dashboard</div><div class="metrics"><div class="metric"><span class="hint">RSI 14</span><b id="rsi">—</b></div><div class="metric"><span class="hint">EMA 20</span><b id="ema20">—</b></div><div class="metric"><span class="hint">EMA 50</span><b id="ema50">—</b></div><div class="metric"><span class="hint">MACD</span><b id="macd">—</b></div></div><div class="levels"><div class="level"><span class="hint">Entry zone</span><b id="entry">—</b></div><div class="level"><span class="hint">Stop loss</span><b id="sl">—</b></div><div class="level"><span class="hint">Take profit 1</span><b id="tp1">—</b></div><div class="level"><span class="hint">Take profit 2</span><b id="tp2">—</b></div></div></article>
+    <article class="card side"><div class="label">AI reasoning</div><div class="analysis" id="reason">Run an analysis to generate a market summary.</div></article>
+    <article class="card wide"><div class="label">Market structure & execution plan</div><div class="analysis" id="plan">No analysis yet.</div></article>
+    <article class="card side"><div class="label">System status</div><div class="analysis" id="system">Waiting for first request.</div><p class="hint">Data source: Yahoo Finance chart feed. AI: Groq API. Keys remain on the server.</p></article>
+  </section>
+  <p class="footer">SERAPH AI TRADING is an analysis tool, not an execution broker. Signals are estimates, not guarantees. Verify prices, spreads and risk with your broker before placing any trade. This prototype does not place orders.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Number.isFinite(Number(n)) ? Number(n).toFixed(2) : "—";
+$("run").addEventListener("click", async () => {
+  const btn=$("run"); btn.disabled=true; $("status").textContent="Fetching market candles and running AI analysis…";
+  try {
+    const r=await fetch("/.netlify/functions/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({timeframe:$("timeframe").value,risk:$("risk").value})});
+    const data=await r.json(); if(!r.ok) throw new Error(data.error||"Analysis failed");
+    $("price").textContent="$"+fmt(data.price); $("priceNote").textContent="Reference quote · "+data.symbol+" · "+new Date(data.updatedAt).toLocaleString();
+    $("bias").textContent=data.signal.bias; $("bias").className="signalword "+(data.signal.bias==="BUY"?"buy":data.signal.bias==="SELL"?"sell":"neutral");
+    $("confidence").textContent="Confidence: "+data.signal.confidence+"% · "+data.signal.horizon;
+    $("rsi").textContent=fmt(data.indicators.rsi); $("ema20").textContent=fmt(data.indicators.ema20); $("ema50").textContent=fmt(data.indicators.ema50); $("macd").textContent=fmt(data.indicators.macd);
+    $("entry").textContent=data.signal.entry; $("sl").textContent=data.signal.stopLoss; $("tp1").textContent=data.signal.takeProfit1; $("tp2").textContent=data.signal.takeProfit2;
+    $("reason").textContent=data.signal.reason; $("plan").textContent=data.signal.plan; $("system").textContent="Analysis completed. "+data.candleCount+" candles processed.";
+    $("status").textContent="Analysis complete.";
+  } catch(e){$("status").textContent=e.message; $("system").textContent="Request failed. Check Netlify function logs and environment variables.";}
+  finally{btn.disabled=false;}
+});
+</script></body></html>

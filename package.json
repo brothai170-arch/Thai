@@ -1,0 +1,8 @@
+{
+  "name": "seraph-ai-trading",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "netlify dev", "build": "echo static-site-ready" },
+  "devDependencies": { "netlify-cli": "^17.38.1" }
+}
